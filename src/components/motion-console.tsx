@@ -586,18 +586,18 @@ export function LaunchSection() {
 
         <div className="relative w-full max-w-[1360px] mx-auto flex flex-col items-center">
           {/* ================================================================ */}
-          {/* LANDING HEADER: "Launch Programs for Freshers"                   */}
+          {/* LANDING HEADER: "Genesis Programs for Freshers"                  */}
           {/* ================================================================ */}
           <div className="flex flex-col items-center text-center mb-10 sm:mb-14 max-w-3xl select-none">
             {/* Eyebrow Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-mono tracking-wider text-neutral-300 uppercase mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-              <span>Valoria Early Careers · 2027 Cohort</span>
+              <span>Valoria Genesis · 2027 Cohort</span>
             </div>
 
             {/* Main Title */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-              Launch Programs for Freshers
+              Genesis Programs for Freshers
             </h2>
 
             {/* Subtitle */}

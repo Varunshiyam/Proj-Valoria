@@ -350,47 +350,24 @@ nextjs-portal,
 }
 
 /* =============================================================================
-   Infinite Marquee & Capability Stream Animations
+   Native Modal Dialog Top-Layer & Scroll Containment
 ============================================================================= */
-@keyframes marquee-stream-left {
-  0% {
-    transform: translateX(0);
+dialog.valoria-programme-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.valoria-programme-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 5, 10, 0.84);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  dialog.valoria-programme-dialog::backdrop {
+    background: rgba(4, 5, 10, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-stream-right {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.animate-marquee-left {
-  animation: marquee-stream-left 36s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-right {
-  animation: marquee-stream-right 40s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-left:hover,
-.animate-marquee-right:hover {
-  animation-play-state: paused;
-}
-
-/* =============================================================================
-   Suppress Next.js Dev Overlay / Indicator Button
-============================================================================= */
-nextjs-portal,
-[data-nextjs-toast],
-[data-nextjs-dev-tools-button],
-[data-next-badge] {
-  display: none !important;
 }

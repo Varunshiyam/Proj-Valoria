@@ -5,13 +5,21 @@ import { ValoriaLogo } from './valoria-logo';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { GithubIcon, SlackIcon } from './icons';
 import { LegalModal } from './legal-modal';
+import { ProgrammeModal } from './programme-modal';
+import type { ProgrammeId } from '@/data/programme-frameworks';
 
 export function Footer() {
   const [activeLegalDoc, setActiveLegalDoc] = useState<string | null>(null);
+  const [activeProgramme, setActiveProgramme] = useState<ProgrammeId | null>(null);
 
   const openLegal = (docId: string, e?: React.MouseEvent) => {
     if (e) e.preventDefault();
     setActiveLegalDoc(docId);
+  };
+
+  const openProgramme = (programmeId: ProgrammeId, e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    setActiveProgramme(programmeId);
   };
 
   const scrollToTop = () => {
@@ -30,8 +38,8 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pt-16 pb-12">
           {/* Main Footer Grid */}
           <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 pb-14 border-b border-white/[0.06]">
-            {/* Brand Column (Spans 5 cols on lg) */}
-            <div className="lg:col-span-5 flex flex-col items-start gap-4 pr-0 lg:pr-8">
+            {/* Brand Column (Spans 4 cols on lg) */}
+            <div className="sm:col-span-2 lg:col-span-4 flex flex-col items-start gap-4 pr-0 lg:pr-6">
               <button
                 type="button"
                 onClick={scrollToTop}
@@ -119,8 +127,35 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Statutory Website Legal (3 cols) */}
-            <div className="lg:col-span-3 flex flex-col gap-3">
+            {/* Programmes Column (2 cols) */}
+            <div className="lg:col-span-2 flex flex-col gap-3">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-300">
+                Programmes
+              </span>
+              <ul className="flex flex-col gap-2.5 text-xs">
+                <li>
+                  <button
+                    type="button"
+                    onClick={(e) => openProgramme('valoria-genesis', e)}
+                    className="text-left text-neutral-400 transition-colors hover:text-white cursor-pointer"
+                  >
+                    Valoria Genesis Program
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={(e) => openProgramme('valoria-nextgen', e)}
+                    className="text-left text-neutral-400 transition-colors hover:text-white cursor-pointer"
+                  >
+                    Valoria NextGen Program
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Statutory Website Legal (2 cols) */}
+            <div className="lg:col-span-2 flex flex-col gap-3">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-300">
                 Legal & Governance
               </span>
@@ -248,6 +283,12 @@ export function Footer() {
         isOpen={activeLegalDoc !== null}
         onClose={() => setActiveLegalDoc(null)}
         initialDocumentId={activeLegalDoc || 'privacy-policy'}
+      />
+
+      {/* Programmes Official Legal & Framework Viewer */}
+      <ProgrammeModal
+        programmeId={activeProgramme}
+        onClose={() => setActiveProgramme(null)}
       />
     </>
   );
