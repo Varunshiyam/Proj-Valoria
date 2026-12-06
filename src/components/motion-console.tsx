@@ -483,10 +483,20 @@ const PROGRAM_DURATION_PHASES = [
   },
 ];
 
+export type InternshipTrackId = 'salesforce' | 'ai-pe' | 'sde';
+
+export interface LaunchSectionProps {
+  defaultTab?: InternshipTrackId;
+  standalone?: boolean;
+}
+
 // ============================================================================
 // MAIN LAUNCH PAGE COMPONENT (CONTAINING BOTH COMPONENTS 1 & 2)
 // ============================================================================
-export function LaunchSection() {
+export function LaunchSection({
+  defaultTab = 'salesforce',
+  standalone = false,
+}: LaunchSectionProps = {}) {
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const applicationButtonRef = useRef<HTMLButtonElement>(null);
   const closeApplicationSheet = useCallback(() => {
@@ -495,7 +505,7 @@ export function LaunchSection() {
   }, []);
 
   // Top Navigation Tabs: Salesforce, AI PE, SDE
-  const [activeTab, setActiveTab] = useState<string>('salesforce');
+  const [activeTab, setActiveTab] = useState<string>(defaultTab);
   // Salesforce Scenarios: 01 IT Asset, 02 Source-to-Pay, 03 ICSO
   const [activeScenarioIdx, setActiveScenarioIdx] = useState<number>(0);
 
@@ -558,7 +568,12 @@ export function LaunchSection() {
     <>
       <section
         id="launch"
-        className="relative w-full bg-black text-white mt-16 sm:mt-24 pt-24 sm:pt-36 pb-24 sm:pb-36 px-4 sm:px-6 md:px-8 lg:px-12 border-t border-white/[0.08] overflow-hidden scroll-mt-24"
+        className={cn(
+          'relative w-full bg-black text-white pb-24 sm:pb-36 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden scroll-mt-24',
+          standalone
+            ? 'mt-0 pt-28 sm:pt-36'
+            : 'mt-16 sm:mt-24 pt-24 sm:pt-36 border-t border-white/[0.08]'
+        )}
       >
         {/* Anchor for nav compatibility */}
         <div id="platform" className="absolute -top-24 pointer-events-none" />
@@ -620,6 +635,9 @@ export function LaunchSection() {
                   onClick={() => {
                     setActiveTab(tab.id);
                     setActiveScenarioIdx(0);
+                    if (standalone && typeof window !== 'undefined') {
+                      window.history.replaceState(null, '', `/internship/${tab.id}`);
+                    }
                   }}
                   className={cn(
                     'relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all select-none focus:outline-none cursor-pointer flex items-center gap-2',
@@ -1410,7 +1428,12 @@ export function LaunchSection() {
               whileTap={{ scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               onClick={() => {
-                document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' });
+                const labEl = document.getElementById('lab');
+                if (labEl) {
+                  labEl.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.href = '/#lab';
+                }
               }}
               className="flex items-center gap-2 rounded-full bg-white text-black hover:bg-neutral-100 font-semibold px-7 py-3 text-sm shadow-[0_0_24px_rgba(255,255,255,0.2)] transition-all cursor-pointer"
             >
@@ -1425,7 +1448,12 @@ export function LaunchSection() {
               whileTap={{ scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               onClick={() => {
-                document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' });
+                const labEl = document.getElementById('lab');
+                if (labEl) {
+                  labEl.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.href = '/#lab';
+                }
               }}
               className="flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 px-7 py-3 text-sm font-medium transition-all cursor-pointer"
             >
